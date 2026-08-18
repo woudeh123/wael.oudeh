@@ -1,0 +1,148 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: |
+  GitHub Actions OIDC bootstrap for the wael.oudeh portfolio.
+  Deploy ONCE per AWS account. OIDC provider is global (usually already
+  exists from yazan-shop) — set CreateOIDCProvider=false and pass its ARN
+  via ExistingOIDCProviderArn.
+
+Parameters:
+  GitHubOwner:
+    Type: String
+    Default: woudeh123
+    Description: GitHub org or username.
+  GitHubRepo:
+    Type: String
+    Default: wael.oudeh
+    Description: Repository name.
+  ProductionBranch:
+    Type: String
+    Default: main
+    Description: Branch that triggers prod deploys (used in trust policy).
+  CreateOIDCProvider:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
+    Description: |
+      The GitHub OIDC provider is account-global. Since yazan-shop already
+      created it, this defaults to 'false' — pass ExistingOIDCProviderArn
+      to reuse. Only set 'true' if no other stack has created it.
+  ExistingOIDCProviderArn:
+    Type: String
+    Default: ''
+    Description: |
+      When CreateOIDCProvider=false, pass the ARN of the existing provider
+      (format: arn:aws:iam::<acct>:oidc-provider/token.actions.githubusercontent.com).
+
+Conditions:
+  ShouldCreateOidc: !Equals [!Ref CreateOIDCProvider, 'true']
+
+Resources:
+  # Account-global. Created exactly once per AWS account.
+  GitHubOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateOidc
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+        - 1c58a3a8518e8759bf075b76b750d4f2df264fcd
+
+  # Trust policy: only push to refs/heads/<ProductionBranch> on this repo can assume.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: wael-portfolio-deploy-prod
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - ShouldCreateOidc
+                - !GetAtt GitHubOIDCProvider.Arn
+                - !Ref ExistingOIDCProviderArn
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+              StringLike:
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubOwner}/${GitHubRepo}:ref:refs/heads/${ProductionBranch}'
+
+      # Least-privilege for a static site deploy on CloudFront/S3/Route53.
+      Policies:
+        - PolicyName: PortfolioDeploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: CloudFormation
+                Effect: Allow
+                Action:
+                  - cloudformation:*
+                Resource: '*'
+
+              - Sid: S3
+                Effect: Allow
+                Action:
+                  - s3:CreateBucket
+                  - s3:DeleteBucket
+                  - s3:ListBucket
+                  - s3:GetBucketLocation
+                  - s3:GetBucketPolicy
+                  - s3:PutBucketPolicy
+                  - s3:DeleteBucketPolicy
+                  - s3:GetBucketPublicAccessBlock
+                  - s3:PutBucketPublicAccessBlock
+                  - s3:GetBucketVersioning
+                  - s3:PutBucketVersioning
+                  - s3:GetBucketOwnershipControls
+                  - s3:PutBucketOwnershipControls
+                  - s3:GetEncryptionConfiguration
+                  - s3:PutEncryptionConfiguration
+                  - s3:GetLifecycleConfiguration
+                  - s3:PutLifecycleConfiguration
+                  - s3:GetBucketTagging
+                  - s3:PutBucketTagging
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                  - s3:PutObjectAcl
+                Resource: '*'
+
+              - Sid: CloudFront
+                Effect: Allow
+                Action:
+                  - cloudfront:*
+                Resource: '*'
+
+              - Sid: Route53
+                Effect: Allow
+                Action:
+                  - route53:ChangeResourceRecordSets
+                  - route53:GetHostedZone
+                  - route53:ListResourceRecordSets
+                  - route53:GetChange
+                Resource: '*'
+
+              - Sid: AcmReadOnly
+                Effect: Allow
+                Action:
+                  - acm:DescribeCertificate
+                  - acm:ListCertificates
+                Resource: '*'
+
+Outputs:
+  RoleArn:
+    Description: Use this in your GitHub Actions workflow's role-to-assume.
+    Value: !GetAtt DeployRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-RoleArn'
+
+  OIDCProviderArn:
+    Description: ARN of the GitHub OIDC provider (created or referenced).
+    Value: !If
+      - ShouldCreateOidc
+      - !GetAtt GitHubOIDCProvider.Arn
+      - !Ref ExistingOIDCProviderArn
