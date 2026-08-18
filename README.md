@@ -50,85 +50,112 @@ wael.oudeh/
 │   ├── template.yaml             # Main stack (S3 + CloudFront + Route 53)
 │   └── template-iam.yaml         # One-time IAM/OIDC bootstrap
 ├── .github/workflows/
-│   ├── deploy-iam.yml            # Manual: bootstrap the deploy role once
 │   └── deploy-prod.yml           # Automatic: push to main → live
 └── README.md
 ```
 
 ---
 
-## First-time setup (~15 min, one-off)
+## First-time setup (~10 min, one-off, no static credentials anywhere)
 
-You need this once. After it's done, every push to `main` deploys automatically.
+You need this once. After it's done, every push to `main` deploys
+automatically via GitHub OIDC — no access keys ever stored in GitHub or
+on your machine.
+
+The bootstrap runs from **AWS CloudShell**, which is a browser terminal
+inside the AWS console that inherits your active console session. That
+avoids the chicken-and-egg problem: we need AWS credentials to create the
+deploy role, and CloudShell already has them without ever exposing them.
 
 ### 1. Push this repo to GitHub
 
 Already done if you're reading this from `github.com/woudeh123/wael.oudeh`.
 Otherwise:
 
-```powershell
+```bash
 git remote add origin https://github.com/woudeh123/wael.oudeh.git
 git push -u origin main
 ```
 
-### 2. Add temporary AWS access keys to GitHub Secrets
+### 2. Look up your existing OIDC provider ARN
 
-Bootstrap needs regular AWS credentials to create the OIDC deploy role.
-Create a temporary IAM user with CloudFormation + IAM permissions, then:
+yazan-shop already created the account-global GitHub OIDC provider. Grab
+its ARN so we can reuse it instead of trying to create a duplicate:
 
-- GitHub → repo Settings → Secrets and variables → **Actions** → Secrets → New repository secret
-  - `AWS_ACCESS_KEY_ID` = _(your temp access key)_
-  - `AWS_SECRET_ACCESS_KEY` = _(your temp secret)_
+- AWS console → **IAM** → **Identity providers** → click
+  `token.actions.githubusercontent.com` → copy the ARN at the top.
+  Format: `arn:aws:iam::<account-id>:oidc-provider/token.actions.githubusercontent.com`
 
-**These will be deleted in step 5** — they only exist for the bootstrap run.
+### 3. Open AWS CloudShell and deploy the IAM stack
 
-### 3. Look up your existing OIDC provider ARN
+- AWS console top-right → the `>_` icon → **CloudShell** opens as a terminal.
+- Paste (replace `<OIDC_ARN>` with the ARN from step 2):
 
-Since yazan-shop is already deployed in this AWS account, the GitHub OIDC
-provider already exists. Get its ARN:
+```bash
+# Grab the template from your repo (public raw URL — no auth needed).
+curl -sSL https://raw.githubusercontent.com/woudeh123/wael.oudeh/main/infra/template-iam.yaml \
+  -o template-iam.yaml
 
-```powershell
-# In the AWS console: IAM → Identity providers → token.actions.githubusercontent.com
-# Copy the ARN — it looks like:
-#   arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com
+aws cloudformation deploy \
+  --stack-name wael-portfolio-iam \
+  --template-file template-iam.yaml \
+  --capabilities CAPABILITY_NAMED_IAM \
+  --region eu-central-1 \
+  --parameter-overrides \
+    GitHubOwner=woudeh123 \
+    GitHubRepo=wael.oudeh \
+    ProductionBranch=main \
+    CreateOIDCProvider=false \
+    ExistingOIDCProviderArn=<OIDC_ARN>
+
+# Print the role ARN — you'll paste this into GitHub in step 4.
+aws cloudformation describe-stacks \
+  --stack-name wael-portfolio-iam \
+  --region eu-central-1 \
+  --query 'Stacks[0].Outputs[?OutputKey==`RoleArn`].OutputValue' \
+  --output text
 ```
 
-### 4. Run the IAM bootstrap workflow
+Copy the last line of output (the RoleArn).
 
-- GitHub → Actions → **Deploy IAM (OIDC bootstrap)** → Run workflow
-  - `create_oidc_provider` = `false`
-  - `existing_oidc_provider_arn` = _(the ARN from step 3)_
+> **Alternative — CloudFormation Console (click-ops):** if you prefer no
+> CLI at all, in the AWS console go to CloudFormation → Create stack →
+> upload `infra/template-iam.yaml`. Set `CreateOIDCProvider=false`,
+> paste your OIDC ARN, deploy, then read the `RoleArn` in the stack's
+> Outputs tab.
 
-Wait for it to succeed. In the workflow log, note the printed `Deploy role: arn:aws:iam::...:role/wael-portfolio-deploy-prod`.
+### 4. Set GitHub repository variables
 
-### 5. Set GitHub repository variables
+Also grab the `HOSTED_ZONE_ID` you already use for yazan-shop — same value
+here since it's the same hosted zone `oudehonline.com`.
 
-GitHub → repo Settings → Secrets and variables → Actions → **Variables** → New repository variable
+GitHub → repo **Settings** → Secrets and variables → Actions →
+**Variables** tab → **New repository variable** (3 times):
 
 | Name                       | Value                                                                              |
 | -------------------------- | ---------------------------------------------------------------------------------- |
-| `AWS_DEPLOY_ROLE_ARN_PROD` | ARN printed at the end of step 4                                                   |
+| `AWS_DEPLOY_ROLE_ARN_PROD` | RoleArn from step 3                                                                |
 | `DOMAIN_NAME`              | `oudehonline.com`                                                                  |
 | `HOSTED_ZONE_ID`           | Route 53 hosted zone ID for `oudehonline.com` (same value used by yazan-shop repo) |
 
-### 6. Delete the temporary access-key secrets
+No secrets to configure. This portfolio never uses static AWS credentials.
 
-GitHub → repo Settings → Secrets and variables → Actions → Secrets → delete
-`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. From now on, deploys use
-OIDC exclusively.
+### 5. Trigger the first production deploy
 
-Then deactivate/delete that temporary IAM user in AWS.
-
-### 7. Trigger the first production deploy
-
-- GitHub → Actions → **Deploy to Prod** → Run workflow (branch: main)
+- GitHub → **Actions** → **Deploy to Prod** → **Run workflow** (branch: main)
 - Or push any commit to `main`.
 
 The workflow will build Angular, deploy the CloudFormation stack, sync the
-build to S3, and invalidate CloudFront. First run takes ~10 min (CloudFront
-provisioning). Subsequent deploys take 3–5 min.
+build to S3, and invalidate CloudFront. First run takes ~10 min
+(CloudFront provisioning). Subsequent deploys take 3–5 min.
 
 At the end you'll see `Deployed → https://wael.oudehonline.com` in the log.
+
+### Updating the IAM policy later
+
+If you ever need to edit `infra/template-iam.yaml` (add a permission,
+tighten a scope), re-run the same CloudShell command from step 3. It's
+idempotent — CloudFormation will diff and apply only what changed.
 
 ---
 
