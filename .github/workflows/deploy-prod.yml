@@ -20,7 +20,7 @@ jobs:
     name: Build Angular + Deploy AWS
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # -----------------------------------------------------------------
       # Preflight — fail fast with clear errors if required vars missing.
@@ -45,7 +45,7 @@ jobs:
       # -----------------------------------------------------------------
       # Node + Angular build.
       # -----------------------------------------------------------------
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
           cache: npm
@@ -59,7 +59,7 @@ jobs:
       # -----------------------------------------------------------------
       # AWS auth via OIDC — no static credentials on the runner.
       # -----------------------------------------------------------------
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN_PROD }}
           aws-region: ${{ env.AWS_REGION }}
