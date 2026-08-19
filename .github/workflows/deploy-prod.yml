@@ -56,6 +56,20 @@ jobs:
       - name: Build Angular (prod)
         run: npm run build
 
+      # TEMPORARY DEBUG — remove once OIDC works. Prints the claims GitHub
+      # actually sends so we can compare them against the role trust policy.
+      # The token is only decoded (never printed whole) and expires in minutes.
+      - name: Debug OIDC claims
+        run: |
+          TOKEN=$(curl -sS \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          PAYLOAD=$(echo "$TOKEN" | cut -d. -f2)
+          # base64url -> base64, then pad to a multiple of 4 so `base64 -d` accepts it.
+          PAYLOAD=$(echo "$PAYLOAD" | tr '_-' '/+')
+          while [ $(( ${#PAYLOAD} % 4 )) -ne 0 ]; do PAYLOAD="${PAYLOAD}="; done
+          echo "$PAYLOAD" | base64 -d | jq '{sub, aud, repository, repository_owner, ref, event_name}'
+
       # -----------------------------------------------------------------
       # AWS auth via OIDC — no static credentials on the runner.
       # -----------------------------------------------------------------
