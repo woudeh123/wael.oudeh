@@ -29,7 +29,7 @@ GitHub Actions  ── OIDC ──► IAM role: wael-portfolio-deploy-prod
 ```
 
 Everything is in one stack (`wael-portfolio-prod`). The IAM/OIDC bootstrap
-lives in a separate one-time stack (`wael-portfolio-iam`).
+lives in a separate one-time stack (`wael-portfolio-iam-prod`).
 
 ## Project layout
 
@@ -97,7 +97,7 @@ curl -sSL https://raw.githubusercontent.com/woudeh123/wael.oudeh/main/infra/temp
   -o template-iam.yaml
 
 aws cloudformation deploy \
-  --stack-name wael-portfolio-iam \
+  --stack-name wael-portfolio-iam-prod \
   --template-file template-iam.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
   --region eu-central-1 \
@@ -110,7 +110,7 @@ aws cloudformation deploy \
 
 # Print the role ARN — you'll paste this into GitHub in step 4.
 aws cloudformation describe-stacks \
-  --stack-name wael-portfolio-iam \
+  --stack-name wael-portfolio-iam-prod \
   --region eu-central-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`RoleArn`].OutputValue' \
   --output text
