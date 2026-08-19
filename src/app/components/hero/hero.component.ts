@@ -10,7 +10,7 @@ import { profile } from '../../data/portfolio.data';
       <div class="container hero__inner">
         <p class="hero__eyebrow">
           <span class="hero__dot"></span>
-          Available for new challenges
+          Available to fix your problems
         </p>
 
         <h1 class="hero__name">
@@ -25,9 +25,9 @@ import { profile } from '../../data/portfolio.data';
         </p>
 
         <p class="hero__blurb">
-          I design, automate, and operate cloud infrastructure on AWS &mdash;
-          currently helping a large enterprise engineering platform run reliably
-          at scale.
+          I build practical digital solutions for businesses: AI-powered video
+          content from your images, automated AI receptionists, websites,
+          online shops, SaaS products, and reliable cloud infrastructure.
         </p>
 
         <div class="hero__meta">
@@ -41,7 +41,8 @@ import { profile } from '../../data/portfolio.data';
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" [href]="cvHref" download>
+          <a class="btn btn--primary" href="#contact">Let's work together</a>
+          <a class="btn btn--ghost" [href]="cvHref" download>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
@@ -49,7 +50,6 @@ import { profile } from '../../data/portfolio.data';
             </svg>
             Download CV
           </a>
-          <a class="btn btn--ghost" href="#contact">Get in touch</a>
         </div>
       </div>
     </section>

@@ -47,7 +47,7 @@ export interface EducationEntry {
 
 export const profile = {
   name: 'Wael Oudeh',
-  title: 'Cloud DevOps Engineer',
+  title: 'Cloud, AI & Digital Solutions',
   location: 'Düsseldorf, North Rhine-Westphalia, Germany',
   email: 'wael.oudeh98@gmail.com',
   phone: '+49 176 70713556',
@@ -56,16 +56,16 @@ export const profile = {
   githubHandle: 'woudeh123',
   website: 'https://wael.oudehonline.com',
   cvPath: 'cv/wael-oudeh-cv.pdf',
-  tagline: 'AWS · DevOps · Cloud · Automation · CI/CD',
+  tagline: 'AI · Websites · Online Shops · SaaS · Cloud',
 } as const;
 
 export const about = {
   headline:
-    'Cloud DevOps Engineer focused on AWS, automation, and reliable, scalable infrastructure.',
+    'I turn ideas and everyday business problems into useful digital products.',
   paragraphs: [
-    'I design, automate, and operate cloud infrastructure with a strong focus on AWS, CI/CD, and Infrastructure as Code. My work centers on making platforms reliable, repeatable, and safe to change.',
-    'I approach problems analytically — reducing operational toil through automation, tightening feedback loops with pipelines, and shaping cloud environments that stay predictable at scale.',
-    'I continuously invest in learning modern cloud platforms and engineering practices, and I value technical excellence, clear collaboration, and building solutions that hold up in production.',
+    'I help businesses create professional AI videos from their own images, build AI receptionists that answer customers automatically, and launch websites that look credible and convert visitors into enquiries.',
+    'From online shops to SaaS products, I connect a clear customer experience with dependable cloud infrastructure, automation, and integrations behind the scenes.',
+    'Tell me what is slowing your business down or what you want to launch. I will help shape it into a focused, working solution.',
   ],
 } as const;
 
@@ -129,15 +129,18 @@ export const experiences: Experience[] = [
 ];
 
 export const skillGroups: SkillGroup[] = [
-  { category: 'Cloud',            items: ['AWS', 'GCP', 'Azure'] },
-  { category: 'DevOps',           items: ['CI/CD', 'Docker', 'Kubernetes', 'Infrastructure as Code', 'Automation', 'Git', 'Jenkins'] },
-  { category: 'Programming',      items: ['Python', 'Java', 'JavaScript', 'Bash'] },
-  { category: 'Databases',        items: ['PostgreSQL', 'SQLite', 'SQLAlchemy'] },
-  { category: 'Data Engineering', items: ['ETL', 'Data Pipelines', 'Data Warehousing', 'Apache Airflow', 'Power BI'] },
-  { category: 'APIs',             items: ['REST APIs', 'Flask', 'API Integration'] },
-  { category: 'Agile',            items: ['Scrum', 'Kanban', 'Jira'] },
-  { category: 'Testing',          items: ['JUnit', 'Pytest', 'PgTap'] },
-  { category: 'Monitoring',       items: ['Nagios'] },
+  {
+    category: 'Skills',
+    items: [
+      'AWS', 'GCP', 'Azure', 'CI/CD', 'Docker', 'Kubernetes',
+      'Infrastructure as Code', 'Automation', 'Git', 'Jenkins',
+      'Python', 'Java', 'JavaScript', 'Bash', 'PostgreSQL', 'SQLite',
+      'SQLAlchemy', 'ETL', 'Data Pipelines', 'Data Warehousing',
+      'Apache Airflow', 'Power BI', 'REST APIs', 'Flask',
+      'API Integration', 'Scrum', 'Kanban', 'Jira', 'JUnit', 'Pytest',
+      'PgTap', 'Nagios', 'AI',
+    ],
+  },
 ];
 
 export const certifications: Certification[] = [

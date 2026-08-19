@@ -11,7 +11,7 @@ import { skillGroups } from '../../data/portfolio.data';
     <section id="skills" class="section" aria-labelledby="skills-title">
       <div class="container">
         <span class="section__eyebrow">03 &mdash; Skills</span>
-        <h2 id="skills-title" class="section__title">Technical toolkit</h2>
+        <h2 id="skills-title" class="section__title">What I can build for you</h2>
 
         <div class="skills-grid">
           <article class="card skill-card" *ngFor="let g of groups">
