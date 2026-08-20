@@ -4,6 +4,7 @@ import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { FunFactsComponent } from './components/fun-facts/fun-facts.component';
+import { HobbiesComponent } from './components/hobbies/hobbies.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { CertificationsComponent } from './components/certifications/certifications.component';
 import { ProjectsComponent } from './components/projects/projects.component';
@@ -22,6 +23,7 @@ import { FooterComponent } from './components/footer/footer.component';
     AboutComponent,
     ExperienceComponent,
     FunFactsComponent,
+    HobbiesComponent,
     SkillsComponent,
     CertificationsComponent,
     ProjectsComponent,
@@ -38,6 +40,7 @@ import { FooterComponent } from './components/footer/footer.component';
       <app-about />
       <app-experience />
       <app-fun-facts />
+      <app-hobbies />
       <app-skills />
       <app-certifications />
       <app-projects />

@@ -215,10 +215,14 @@ export const funFacts: FunFact[] = [
   { text: 'I have a surprisingly low tolerance for spicy food.' },
 ];
 
+export const hobbies =
+  'I have more hobbies than free time: staying active, exploring new places, enjoying good coffee and conversations, dancing, learning languages, playing chess, and collecting random facts.';
+
 export const navSections = [
   { id: 'about',          label: 'About' },
   { id: 'experience',     label: 'Experience' },
   { id: 'fun-facts',      label: 'Fun Facts' },
+  { id: 'hobbies',        label: 'Hobbies' },
   { id: 'skills',         label: 'Skills' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'projects',       label: 'Projects' },
