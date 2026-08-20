@@ -39,6 +39,10 @@ export interface LanguageEntry {
   level: string;
 }
 
+export interface FunFact {
+  text: string;
+}
+
 export interface EducationEntry {
   qualification: string;
   institution: string;
@@ -204,9 +208,17 @@ export const languages: LanguageEntry[] = [
   { language: 'German',  level: 'Full Professional' },
 ];
 
+export const funFacts: FunFact[] = [
+  { text: 'I once fixed a problem by turning something off and on again.' },
+  { text: 'I once appeared on television.' },
+  { text: 'I have more hobbies than free time.' },
+  { text: 'I have a surprisingly low tolerance for spicy food.' },
+];
+
 export const navSections = [
   { id: 'about',          label: 'About' },
   { id: 'experience',     label: 'Experience' },
+  { id: 'fun-facts',      label: 'Fun Facts' },
   { id: 'skills',         label: 'Skills' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'projects',       label: 'Projects' },

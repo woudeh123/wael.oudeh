@@ -3,6 +3,7 @@ import { NavComponent } from './components/nav/nav.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { ExperienceComponent } from './components/experience/experience.component';
+import { FunFactsComponent } from './components/fun-facts/fun-facts.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { CertificationsComponent } from './components/certifications/certifications.component';
 import { ProjectsComponent } from './components/projects/projects.component';
@@ -20,6 +21,7 @@ import { FooterComponent } from './components/footer/footer.component';
     HeroComponent,
     AboutComponent,
     ExperienceComponent,
+    FunFactsComponent,
     SkillsComponent,
     CertificationsComponent,
     ProjectsComponent,
@@ -35,6 +37,7 @@ import { FooterComponent } from './components/footer/footer.component';
       <app-hero />
       <app-about />
       <app-experience />
+      <app-fun-facts />
       <app-skills />
       <app-certifications />
       <app-projects />
