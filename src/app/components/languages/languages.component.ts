@@ -35,6 +35,7 @@ import { languages } from '../../data/portfolio.data';
         display: flex;
         justify-content: space-between;
         align-items: baseline;
+        gap: var(--space-4);
         padding: var(--space-4) var(--space-6);
         background: var(--color-surface);
         border: 1px solid var(--color-border);
@@ -47,9 +48,11 @@ import { languages } from '../../data/portfolio.data';
       }
 
       .lang-card__level {
+        flex: 0 0 auto;
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         color: var(--color-accent);
+        white-space: nowrap;
       }
     `,
   ],
