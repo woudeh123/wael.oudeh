@@ -27,13 +27,12 @@ import { skillGroups } from '../../data/portfolio.data';
   styles: [
     `
       .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: var(--space-4);
+        display: block;
       }
 
       .skill-card {
-        padding: var(--space-4) var(--space-6);
+        width: 100%;
+        padding: var(--space-6);
       }
 
       .skill-card__title {
@@ -49,18 +48,37 @@ import { skillGroups } from '../../data/portfolio.data';
         list-style: none;
         padding: 0;
         margin: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.375rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.625rem;
 
         li {
-          display: inline-block;
-          padding: 0.25rem 0.625rem;
+          display: flex;
+          align-items: center;
+          min-height: 3rem;
+          padding: 0.625rem 0.875rem;
           background: var(--color-surface-2);
           border: 1px solid var(--color-border);
-          border-radius: 6px;
-          font-size: 0.8125rem;
+          border-radius: var(--radius-sm);
+          font-size: 0.875rem;
           color: var(--color-text);
+          line-height: 1.35;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .skill-card__list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 480px) {
+        .skill-card {
+          padding: var(--space-4);
+        }
+
+        .skill-card__list {
+          grid-template-columns: 1fr;
         }
       }
     `,

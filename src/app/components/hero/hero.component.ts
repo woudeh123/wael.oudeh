@@ -8,49 +8,55 @@ import { profile } from '../../data/portfolio.data';
   template: `
     <section id="top" class="hero section">
       <div class="container hero__inner">
-        <p class="hero__eyebrow">
-          <span class="hero__dot"></span>
-          Available to fix your problems
-        </p>
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="hero__dot"></span>
+            Available to fix your problems
+          </p>
 
-        <h1 class="hero__name">
-          <span class="hero__hi">Hi, I'm</span>
-          <span class="hero__gradient">{{ name }}.</span>
-        </h1>
+          <h1 class="hero__name">
+            <span class="hero__hi">Hi, I'm</span>
+            <span class="hero__gradient">{{ name }}.</span>
+          </h1>
 
-        <h2 class="hero__title">{{ title }}</h2>
+          <h2 class="hero__title">{{ title }}</h2>
 
-        <p class="hero__tagline">
-          <code>{{ tagline }}</code>
-        </p>
+          <p class="hero__tagline">
+            <code>{{ tagline }}</code>
+          </p>
 
-        <p class="hero__blurb">
-          I build practical digital solutions for businesses: AI-powered video
-          content from your images, automated AI receptionists, websites,
-          online shops, SaaS products, and reliable cloud infrastructure.
-        </p>
+          <p class="hero__blurb">
+            I build practical digital solutions for businesses: AI-powered video
+            content from your images, automated AI receptionists, websites,
+            online shops, SaaS products, and reliable cloud infrastructure.
+          </p>
 
-        <div class="hero__meta">
-          <span class="hero__meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            Düsseldorf, Germany
-          </span>
+          <div class="hero__meta">
+            <span class="hero__meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Düsseldorf, Germany
+            </span>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Let's work together</a>
+            <a class="btn btn--ghost" [href]="cvHref" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download CV
+            </a>
+          </div>
         </div>
 
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#contact">Let's work together</a>
-          <a class="btn btn--ghost" [href]="cvHref" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Download CV
-          </a>
-        </div>
+        <figure class="hero__portrait">
+          <img src="images/wael-portrait.jpg" alt="Wael Oudeh in a suit" width="400" height="400" fetchpriority="high" />
+        </figure>
       </div>
     </section>
   `,
@@ -65,7 +71,29 @@ import { profile } from '../../data/portfolio.data';
       }
 
       .hero__inner {
-        max-width: 820px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        align-items: center;
+        gap: var(--space-16);
+      }
+
+      .hero__portrait {
+        width: 100%;
+        max-width: 300px;
+        margin: 0;
+        justify-self: end;
+        border: 1px solid var(--color-border-strong);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        transform: rotate(2deg);
+      }
+
+      .hero__portrait img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
       }
 
       .hero__eyebrow {
@@ -165,6 +193,19 @@ import { profile } from '../../data/portfolio.data';
         display: flex;
         gap: 0.75rem;
         flex-wrap: wrap;
+      }
+
+      @media (max-width: 760px) {
+        .hero__inner {
+          grid-template-columns: 1fr;
+          gap: var(--space-10);
+        }
+
+        .hero__portrait {
+          order: -1;
+          justify-self: start;
+          width: min(100%, 240px);
+        }
       }
     `,
   ],

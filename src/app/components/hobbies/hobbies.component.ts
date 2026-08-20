@@ -13,7 +13,12 @@ import { hobbies } from '../../data/portfolio.data';
           <h2 id="hobbies-title" class="section__title">Outside of work</h2>
         </div>
 
-        <p class="hobbies__copy">{{ description }}</p>
+        <div class="hobbies__body">
+          <p class="hobbies__copy">{{ description }}</p>
+          <figure class="hobbies__image">
+            <img src="images/wael-hobbies.jpg" alt="Wael enjoying time outdoors while traveling" width="500" height="667" loading="lazy" />
+          </figure>
+        </div>
       </div>
     </section>
   `,
@@ -30,17 +35,51 @@ import { hobbies } from '../../data/portfolio.data';
       }
 
       .hobbies__copy {
-        align-self: center;
         margin: 0;
         color: var(--color-text-muted);
         font-size: 1.2rem;
         line-height: 1.8;
       }
 
+      .hobbies__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 180px;
+        align-items: center;
+        gap: var(--space-8);
+      }
+
+      .hobbies__image {
+        margin: 0;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+      }
+
+      .hobbies__image img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+
       @media (max-width: 900px) {
         .hobbies {
           grid-template-columns: 1fr;
           gap: var(--space-8);
+        }
+
+        .hobbies__body {
+          grid-template-columns: minmax(0, 1fr) 160px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .hobbies__body {
+          grid-template-columns: 1fr;
+        }
+
+        .hobbies__image {
+          max-width: 220px;
         }
       }
     `,

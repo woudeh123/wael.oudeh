@@ -136,6 +136,7 @@ import { navSections, profile } from '../../data/portfolio.data';
         border-radius: 6px;
         font-size: 0.9375rem;
         font-weight: 500;
+        white-space: nowrap;
         transition: color 200ms ease, background 200ms ease;
 
         &:hover {

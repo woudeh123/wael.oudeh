@@ -17,7 +17,9 @@ import { education } from '../../data/portfolio.data';
           <article class="card edu-card" *ngFor="let e of items">
             <div class="edu-card__period">{{ e.period }}</div>
             <h3 class="edu-card__qualification">{{ e.qualification }}</h3>
-            <p class="edu-card__institution">{{ e.institution }}</p>
+            @if (e.institution) {
+              <p class="edu-card__institution">{{ e.institution }}</p>
+            }
           </article>
         </div>
       </div>

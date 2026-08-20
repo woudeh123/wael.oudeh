@@ -45,7 +45,7 @@ export interface FunFact {
 
 export interface EducationEntry {
   qualification: string;
-  institution: string;
+  institution?: string;
   period: string;
 }
 
@@ -145,8 +145,6 @@ export const skillGroups: SkillGroup[] = [
       'Infrastructure as Code',
       'CI/CD & DevOps',
       'API Development & Integration',
-      'Database Design & Data Management',
-      'Data Processing & Pipelines',
       'Web Testing & Quality Assurance',
       'Security-Focused Solutions',
       'GitHub & Collaborative Development',
@@ -205,7 +203,6 @@ export const education: EducationEntry[] = [
   },
   {
     qualification: 'Realschulabschluss',
-    institution: 'Volkshochschule Esslingen',
     period: 'Aug 2018 – Dec 2021',
   },
 ];
