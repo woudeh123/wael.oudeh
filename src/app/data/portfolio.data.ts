@@ -134,15 +134,23 @@ export const experiences: Experience[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: 'Skills',
+    category: 'Core capabilities',
     items: [
-      'AWS', 'GCP', 'Azure', 'CI/CD', 'Docker', 'Kubernetes',
-      'Infrastructure as Code', 'Automation', 'Git', 'Jenkins',
-      'Python', 'Java', 'JavaScript', 'Bash', 'PostgreSQL', 'SQLite',
-      'SQLAlchemy', 'ETL', 'Data Pipelines', 'Data Warehousing',
-      'Apache Airflow', 'Power BI', 'REST APIs', 'Flask',
-      'API Integration', 'Scrum', 'Kanban', 'Jira', 'JUnit', 'Pytest',
-      'PgTap', 'Nagios', 'AI',
+      'AI Solutions',
+      'Websites & Web Applications',
+      'AI Video Generation',
+      'Online Shops & SaaS Products',
+      'Business Automation',
+      'Cloud Solutions with AWS',
+      'Infrastructure as Code',
+      'CI/CD & DevOps',
+      'API Development & Integration',
+      'Database Design & Data Management',
+      'Data Processing & Pipelines',
+      'Web Testing & Quality Assurance',
+      'Security-Focused Solutions',
+      'GitHub & Collaborative Development',
+      'Software Development',
     ],
   },
 ];
@@ -216,7 +224,7 @@ export const funFacts: FunFact[] = [
 ];
 
 export const hobbies =
-  'I have more hobbies than free time: staying active, exploring new places, enjoying good coffee and conversations, dancing, learning languages, playing chess, and collecting random facts.';
+  'I have more hobbies than free time: staying active, exploring new places, enjoying good coffee and conversations, dancing, learning languages, playing board games, and collecting random facts.';
 
 export const navSections = [
   { id: 'about',          label: 'About' },
